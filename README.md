@@ -28,7 +28,7 @@ Başvuru durumu, türü ve tarih bilgileri ile birlikte başvurularınızı tek 
 
 ---
 ## 🎬 Proje Tanıtım Videosu
-![Proje Demo](./tanıtım-video/toolkit-job.webp.gif)
+![Proje Demo](./tanıtım-video/toolkit-job2-gif.gif)
 
 
 
