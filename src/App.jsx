@@ -14,7 +14,7 @@ const App = () => {
     api.get("/jobs")
       .then((res) => dispatch(setJobs(res.data)))
       .catch((err) => dispatch(setError(err)));
-  }, []);
+  }, [dispatch]);
   return (
     <BrowserRouter>
       <Header />

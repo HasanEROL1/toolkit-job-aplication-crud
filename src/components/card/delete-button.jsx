@@ -20,7 +20,7 @@ const DeleteButton = ({ id }) => {
                 // Kullanıcıya bildirim mesajı göster
                 toast.success("Başvuru başarıyla silindi");
             })
-            .catch((err) => {
+            .catch(() => {
                 // Hata mesajı göster
                 toast.error("Başvuru silinirken bir hata oluştu");
             });

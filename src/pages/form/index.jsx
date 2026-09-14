@@ -4,9 +4,10 @@ import "./form.scss"
 import { useEffect, useState } from "react"
 import api from '../../utils/api';
 import { useDispatch } from "react-redux";
-import { createJob, deleteJob, updateJob } from "../../redux/slices/jobSlice";
+import { createJob, updateJob } from "../../redux/slices/jobSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import { getJob } from "../../utils/service";
+import { toast } from "react-toastify";
 
 const Form = () => {
     // sadece status değerini state de tutuyoruz çünkü seçilen statuse göre formun görünümü değişecek
@@ -74,7 +75,7 @@ const Form = () => {
 
                     toast.success("Başvuru başarıyla oluşturuldu");
                 })
-                .catch((err) => {
+                .catch(() => {
                     // hata mesajı göster
                     toast.error("Başvuru oluşturulurken bir hata oluştu");
                 });
@@ -90,28 +91,17 @@ const Form = () => {
                 // bildirm ver
                 toast.success("Güncelleme başarılı");
             })
-            .catch((err) => {
+            .catch(() => {
                 // bildirim ver
                 toast.error("Güncelleme başarısız");
             });
     }
     // date alanın name değeri
-    const dateName =
-        editItem?.status === "Mülakat"
-            ? "interview_date"
-            : status === "Reddedildi"
-                ? "rejection_date"
-                : "date";
 
-    const rawDate = editItem?.[dateName];
 
     // input tipini belirle
-    const dateInputType = status === "Mülakat" ? "datetime-local" : "date";
 
     // input değerini tipine göre formatla
-    const dateValue = rawDate
-        ? new Date(rawDate).toISOString().slice(0, dateInputType === "datetime-local" ? 16 : 10)
-        : "";
 
 
 
